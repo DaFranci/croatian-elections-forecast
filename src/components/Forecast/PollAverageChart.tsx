@@ -68,7 +68,7 @@ function PollAverageChart({ data }: { data: ForecastData }) {
             <div className="rounded-md border border-slate-200 bg-white px-3 py-2 text-xs shadow-md">
                 <p className="font-semibold text-slate-900">Prosjek, {dateLabel(point.t)}</p>
                 <div className="mt-1 space-y-0.5">
-                    {lists.map(l => {
+                    {lists.filter(l => Array.isArray(point[l.id])).map(l => {
                         const [, mean] = point[l.id] as [number, number, number]
                         return (
                             <div key={l.id} className="flex items-center justify-between gap-4">
