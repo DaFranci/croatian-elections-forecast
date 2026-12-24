@@ -1,5 +1,6 @@
 import { ElectionData, PartyInfo, GeoJSON } from '../types';
 import { ForecastData } from '../types/forecast';
+import { ApprovalData } from '../types/approval';
 import { asset } from './assets';
 
 // Cache for loaded data
@@ -100,6 +101,22 @@ export async function loadPartyData(): Promise<PartyInfo[]> {
 /**
  * Load the latest election forecast
  */
+export async function loadApproval(): Promise<ApprovalData> {
+    const cacheKey = 'approval';
+
+    if (dataCache.has(cacheKey)) {
+        return dataCache.get(cacheKey);
+    }
+
+    const response = await fetch(asset('data/approval/approval.json'));
+    if (!response.ok) {
+        throw new Error(`Failed to load approval ratings: ${response.statusText}`);
+    }
+    const data = await response.json();
+    dataCache.set(cacheKey, data);
+    return data;
+}
+
 export async function loadForecast(): Promise<ForecastData> {
     const cacheKey = 'forecast';
 

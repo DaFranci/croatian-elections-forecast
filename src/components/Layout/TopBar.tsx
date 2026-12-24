@@ -6,6 +6,7 @@ import { asset } from '../../utils/assets'
 export const NAV_LINKS = [
     { href: '#/', label: 'Rezultati' },
     { href: '#/prognoza', label: 'Prognoza' },
+    { href: '#/odobravanje', label: 'Odobravanje' },
     { href: '#/blog', label: 'Blog' },
 ] as const
 

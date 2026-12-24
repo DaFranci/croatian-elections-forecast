@@ -11,6 +11,7 @@ import ElectionControls from './components/Panels/ElectionControls'
 import ResultsPanel from './components/Panels/ResultsPanel'
 import MapLegend from './components/Panels/MapLegend'
 import ForecastPage from './components/Forecast/ForecastPage'
+import ApprovalPage from './components/Approval/ApprovalPage'
 import BlogPage from './components/Blog/BlogPage'
 import './App.css'
 
@@ -102,6 +103,10 @@ function AppContent() {
             ) : page === '#/prognoza' ? (
                 <main className="flex-1 min-h-0 overflow-y-auto flex flex-col">
                     <ForecastPage />
+                </main>
+            ) : page === '#/odobravanje' ? (
+                <main className="flex-1 min-h-0 overflow-y-auto flex flex-col">
+                    <ApprovalPage />
                 </main>
             ) : (
                 <main className="flex-1 min-h-0 overflow-y-auto flex flex-col">
