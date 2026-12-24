@@ -6,10 +6,20 @@ export interface Range {
     hi: number;
 }
 
+// A list as polled: parties that run together on one ballot are polled separately
+export interface PollList {
+    id: string;
+    name: string;
+    color: string;
+    pollAverage: { mean: number; lo: number; hi: number }; // average and the range 80 % of polls fall in, % of decided voters
+}
+
+// A ballot in the seat forecast: one list, or several polled lists running together
 export interface ForecastList {
     id: string;
     name: string;
     color: string;
+    members: string[]; // the polled lists on this ballot
     result2024: number | null; // share of the domestic vote, null for lists that didn't run
     pollAverage: { mean: number; lo: number; hi: number }; // average and the range 80 % of polls fall in, % of decided voters
     vote: Range; // simulated election-day share, 10th / 50th / 90th percentile
@@ -44,6 +54,7 @@ export interface ForecastData {
     pollCount: number;
     lists: ForecastList[];
     othersVote: number;
+    pollLists: PollList[];
     trendLists: string[];
     trend: TrendPoint[];
     polls: PollPoint[];

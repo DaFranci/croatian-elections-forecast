@@ -15,7 +15,7 @@ function SeatRanges({ lists, max }: { lists: ForecastList[]; max: number }) {
     return (
         <div className="space-y-2.5">
             {lists.map(l => (
-                <div key={l.id} className="grid grid-cols-[5.25rem_1fr_4.5rem] items-center gap-3 text-sm" title={l.name}>
+                <div key={l.id} className="grid grid-cols-[6.75rem_1fr_4.5rem] items-center gap-3 text-sm" title={l.name}>
                     <span className="flex items-center gap-1.5 truncate font-medium text-slate-700">
                         <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: l.color }} />
                         {l.id}
@@ -142,7 +142,9 @@ function ForecastPage() {
                     raspoređuje po izbornim jedinicama prema obrascu iz 2024. i pretvara u mandate D'Hondtovom metodom
                     uz prag od 5%. Tri mandata dijaspore pripisana su HDZ-u, a osam zastupnika manjina nije pripisano
                     nijednoj strani. Pretpostavlja se da stranke izlaze u istim koalicijama kao 2024., osim DOMiNO-a,
-                    koji se odvojio od DP-a.
+                    koji se odvojio od DP-a, te SDP-a i Možemo!, koji su u prosincu 2026. potpisali predizborni
+                    koalicijski sporazum. Ankete ih mjere odvojeno, pa ih prosjek anketa prikazuje odvojeno, a u
+                    prognozi mandata zajednička lista dobiva zbroj njihovih glasova.
                 </p>
             </section>
         </Page>
