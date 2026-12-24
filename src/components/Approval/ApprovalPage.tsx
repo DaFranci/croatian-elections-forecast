@@ -3,6 +3,12 @@ import { loadApproval } from '../../utils/dataLoader'
 import { ApprovalData } from '../../types/approval'
 import { Page, Section } from '../Layout/Page'
 import ApprovalChart, { monthLabel, sharedDomain } from './ApprovalChart'
+import NetApprovalChart from './NetApprovalChart'
+
+const NET_TITLES: Record<string, string> = {
+    president: 'Neto odobravanje predsjednika po mandatima',
+    government: 'Neto odobravanje Vlade po mandatima',
+}
 
 function ApprovalPage() {
     const [data, setData] = useState<ApprovalData | null>(null)
@@ -26,6 +32,7 @@ function ApprovalPage() {
     const months = data.series.flatMap(s => s.points.map(p => p.month)).sort()
     const lastMonth = months[months.length - 1]
     const domain = sharedDomain(data.series)
+    const firstYear = months[0]?.slice(0, 4)
 
     return (
         <Page
@@ -34,7 +41,17 @@ function ApprovalPage() {
         >
             {data.series.map(s => (
                 <Section key={s.id} title={s.title} description={s.question}>
-                    <ApprovalChart series={s} domain={domain} />
+                    <ApprovalChart series={s} events={data.events} domain={domain} />
+                </Section>
+            ))}
+
+            {data.series.map(s => (
+                <Section
+                    key={`net-${s.id}`}
+                    title={NET_TITLES[s.id] ?? s.title}
+                    description="Udio onih koji odobravaju minus udio onih koji ne odobravaju, prema vremenu od početka mandata, kako bi se mandati mogli usporediti u istoj fazi."
+                >
+                    <NetApprovalChart series={s} />
                 </Section>
             ))}
 
@@ -42,12 +59,14 @@ function ApprovalPage() {
                 <h2 className="mb-1 font-semibold text-slate-600">O podacima</h2>
                 <p>
                     Udjeli su postotak svih ispitanika, kako ih je objavio Dnevnik Nove TV; ostatak do 100% su oni koji ne
-                    znaju ili nemaju stav. Svaka točka je jedno mjesečno istraživanje. Mjeseci za koje rezultati nisu
-                    objavljeni ili nisu pronađeni izostavljeni su; linija premošćuje jedan ili dva takva mjeseca, a
-                    prekida se kod duljih praznina, primjerice oko parlamentarnih izbora 2024. i predsjedničkih izbora
-                    2024./2025. Ipsos ne pita o premijeru zasebno, nego o radu Vlade i premijera zajedno. Od svibnja
-                    2026. Ipsos anketira putem online panela umjesto osobnim intervjuom, pa je od tada nešto više
-                    onih koji ne znaju. Prikazana su zadnja dva mandata predsjednika i Vlade.
+                    znaju ili nemaju stav. Svaka točka je jedno mjesečno istraživanje, pripisano mandatu koji je trajao
+                    tijekom terenskog dijela. Mjeseci za koje rezultati nisu objavljeni ili nisu pronađeni izostavljeni su;
+                    linija premošćuje jedan ili dva takva mjeseca, a prekida se kod duljih praznina. Sivo su označena
+                    izborna razdoblja (od raspuštanja Sabora do nove Vlade, odnosno od početka studenoga do drugog kruga
+                    predsjedničkih izbora), kada je Crobarometar uglavnom mjerio izborne namjere umjesto odobravanja.
+                    Ipsos ne pita o premijeru zasebno, nego o radu Vlade. Od svibnja 2026. Ipsos anketira putem online
+                    panela umjesto osobnim intervjuom, pa je od tada nešto više onih koji ne znaju. Podaci su od {firstYear}.;
+                    Vlada Jadranke Kosor na vlasti je od srpnja 2009., pa njezina linija počinje kasnije u mandatu.
                 </p>
             </section>
         </Page>
